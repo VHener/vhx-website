@@ -1,18 +1,18 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { Code, ChevronDown, Phone, MessageSquare } from "lucide-react"
+import { ChevronDown, Phone, MessageSquare } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import Link from "next/link"
+import Image from "next/image"
 
 export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Code className="h-6 w-6 text-primary" />
-          <span className="text-xl font-bold">VHX Tech</span>
-        </div>
+        <Link href="/" className="flex items-center gap-2">
+          <Image src="/vhx-logo.svg" alt="VHX Tech" width={140} height={40} className="h-8 w-auto" />
+        </Link>
         <nav className="hidden md:flex items-center gap-6">
           <Link href="#servicos" className="text-sm font-medium hover:text-primary transition-colors">
             Serviços
@@ -29,7 +29,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-4">
           <ThemeToggle />
-          <Button variant="outline" size="sm" className="hidden md:flex">
+          <Button variant="outline" size="sm" className="hidden md:flex bg-transparent">
             <Phone className="mr-2 h-4 w-4" />
             (11) 99999-9999
           </Button>
@@ -37,7 +37,7 @@ export function Header() {
             <MessageSquare className="mr-2 h-4 w-4" />
             WhatsApp
           </Button>
-          <Button variant="outline" size="icon" className="md:hidden">
+          <Button variant="outline" size="icon" className="md:hidden bg-transparent">
             <ChevronDown className="h-4 w-4" />
           </Button>
         </div>
